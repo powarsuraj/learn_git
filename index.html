@@ -1,0 +1,30 @@
+from memory import add_task, get_tasks, delete_task
+
+def process_input(user_input):
+    user_input = user_input.lower()
+
+    if "add" in user_input:
+        task = user_input.replace("add", "").strip()
+        add_task(task)
+        return f"Task added: {task}"
+
+    elif "show" in user_input:
+        tasks = get_tasks()
+        if not tasks:
+            return "No tasks found."
+        
+        response = "\nYour Tasks:\n"
+        for t in tasks:
+            response += f"{t[0]}. {t[1]} ({t[2]})\n"
+        return response
+
+    elif "delete" in user_input:
+        try:
+            task_id = int(user_input.split()[-1])
+            delete_task(task_id)
+            return f"Task {task_id} deleted."
+        except:
+            return "Please specify correct task ID."
+
+    else:
+        return "I can add, show, or delete tasks."
